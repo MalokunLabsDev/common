@@ -1,15 +1,76 @@
 {
-  "name": "common",
+  "name": "@malokunlabs/common",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Common utilities and formatters for Malokunlabs projects",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./currency": {
+      "types": "./dist/formatters/currency.d.ts",
+      "import": "./dist/formatters/currency.mjs",
+      "require": "./dist/formatters/currency.js"
+    },
+    "./text": {
+      "types": "./dist/formatters/text.d.ts",
+      "import": "./dist/formatters/text.mjs",
+      "require": "./dist/formatters/text.js"
+    },
+    "./url": {
+      "types": "./dist/formatters/url.d.ts",
+      "import": "./dist/formatters/url.mjs",
+      "require": "./dist/formatters/url.js"
+    },
+    "./array": {
+      "types": "./dist/utils/array.d.ts",
+      "import": "./dist/utils/array.mjs",
+      "require": "./dist/utils/array.js"
+    },
+    "./object": {
+      "types": "./dist/utils/object.d.ts",
+      "import": "./dist/utils/object.mjs",
+      "require": "./dist/utils/object.js"
+    },
+    "./date": {
+      "types": "./dist/utils/date.d.ts",
+      "import": "./dist/utils/date.mjs",
+      "require": "./dist/utils/date.js"
+    },
+    "./validation": {
+      "types": "./dist/utils/validation.d.ts",
+      "import": "./dist/utils/validation.mjs",
+      "require": "./dist/utils/validation.js"
+    },
+    "./helpers": {
+      "types": "./dist/utils/helpers.d.ts",
+      "import": "./dist/utils/helpers.mjs",
+      "require": "./dist/utils/helpers.js"
+    }
   },
-  "keywords": [],
-  "author": "",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "utilities",
+    "formatters",
+    "helpers",
+    "currency",
+    "validation",
+    "typescript"
+  ],
+  "author": "Malokunlabs",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "@types/node": "^24.10.1",
     "tsup": "^8.5.1",
